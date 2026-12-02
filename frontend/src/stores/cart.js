@@ -1,17 +1,14 @@
 import { defineStore } from "pinia"
 import { ref, computed, watch } from "vue"
 
-const CART_KEY = "novashop_cart_v2"
+const cartKey = "pws_cart"
 
-// The cart lives in the browser (localStorage) until the customer checks out.
-// Each line is one product variant (e.g. Aurora Book 14, Midnight, 512GB).
 export const useCartStore = defineStore("cart", () => {
-  const items = ref(JSON.parse(localStorage.getItem(CART_KEY) || "[]"))
+  const items = ref(JSON.parse(localStorage.getItem(cartKey) || "[]"))
 
-  watch(items, (value) => localStorage.setItem(CART_KEY, JSON.stringify(value)), { deep: true })
+  watch(items, (value) => localStorage.setItem(cartKey, JSON.stringify(value)), { deep: true })
 
   const count = computed(() => items.value.reduce((sum, i) => sum + i.quantity, 0))
-  // Shipping is free, so the total matches what the server charges
   const total = computed(() => items.value.reduce((sum, i) => sum + i.price * i.quantity, 0))
 
   function variantLabel(variant) {

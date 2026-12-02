@@ -2,10 +2,10 @@ import { defineStore } from "pinia"
 import { ref, computed } from "vue"
 import api from "@/api/client"
 
-const TOKEN_KEY = "novashop_token"
+const tokenKey = "pws_token"
 
 export const useAuthStore = defineStore("auth", () => {
-  const token = ref(localStorage.getItem(TOKEN_KEY))
+  const token = ref(localStorage.getItem(tokenKey))
   const member = ref(null)
 
   const isLoggedIn = computed(() => Boolean(token.value))
@@ -14,7 +14,7 @@ export const useAuthStore = defineStore("auth", () => {
   function saveSession(data) {
     token.value = data.token
     member.value = data.member
-    localStorage.setItem(TOKEN_KEY, data.token)
+    localStorage.setItem(tokenKey, data.token)
   }
 
   async function login(email, password) {
@@ -27,7 +27,6 @@ export const useAuthStore = defineStore("auth", () => {
     saveSession(data)
   }
 
-  // Called once when the app starts: if we have a saved token, load the member
   async function restore() {
     if (!token.value) return
     try {
@@ -53,7 +52,7 @@ export const useAuthStore = defineStore("auth", () => {
   function logout() {
     token.value = null
     member.value = null
-    localStorage.removeItem(TOKEN_KEY)
+    localStorage.removeItem(tokenKey)
   }
 
   return { token, member, isLoggedIn, isAdmin, login, register, restore, updateName, uploadAvatar, logout }

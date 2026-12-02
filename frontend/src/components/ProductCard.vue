@@ -9,7 +9,6 @@ const props = defineProps({ product: { type: Object, required: true } })
 const compare = useCompareStore()
 const toast = useToastStore()
 
-// Hovering a color dot previews that color's picture
 const previewColor = ref(null)
 const image = computed(() => previewColor.value?.imageUrl || props.product.imageUrl)
 const hasOptions = computed(() => props.product.colors.length > 1 || props.product.sizeOptionName)

@@ -1,20 +1,15 @@
-/* =========================================================
-   NovaShop design system
-   Clean and calm: lots of white space, big confident type,
-   light gray sections, pill-shaped buttons, products front and center.
-   ========================================================= */
 :root {
-  --brand: #0071e3;          /* buttons */
+  --brand: #0071e3;
   --brand-dark: #0062c4;
-  --link: #0066cc;           /* text links */
+  --link: #0066cc;
   --brand-soft: #e8f2fd;
-  --ink: #1d1d1f;            /* main text */
+  --ink: #1d1d1f;
   --ink-2: #424245;
-  --muted: #6e6e73;          /* secondary text */
+  --muted: #6e6e73;
   --line: #d2d2d7;
   --line-soft: #e8e8ed;
   --bg: #ffffff;
-  --bg-alt: #f5f5f7;         /* light gray sections */
+  --bg-alt: #f5f5f7;
   --card: #ffffff;
   --success: #1d8a3a;
   --success-soft: #eaf7ee;
@@ -85,7 +80,6 @@ img {
   background: #b3d7ff;
 }
 
-/* ============ Layout ============ */
 .container {
   width: 100%;
   max-width: var(--container);
@@ -153,7 +147,6 @@ img {
   letter-spacing: -0.01em;
 }
 
-/* Apple-style "Learn more >" text link */
 .chevron-link::after {
   content: "›";
   margin-left: 4px;
@@ -161,7 +154,6 @@ img {
   line-height: 1;
 }
 
-/* ============ Card ============ */
 .card {
   background: var(--card);
   border-radius: var(--radius);
@@ -175,7 +167,6 @@ img {
   padding: 28px;
 }
 
-/* ============ Buttons (pill shaped) ============ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -249,7 +240,6 @@ img {
   width: 100%;
 }
 
-/* ============ Forms ============ */
 .field {
   display: flex;
   flex-direction: column;
@@ -312,7 +302,6 @@ img {
   color: var(--danger);
 }
 
-/* ============ Badges ============ */
 .badge {
   display: inline-block;
   padding: 3px 10px;
@@ -330,7 +319,6 @@ img {
 .badge-info { background: var(--info-soft); color: var(--info); }
 .badge-muted { background: var(--bg-alt); color: var(--muted); }
 
-/* ============ Color swatch ============ */
 .swatch {
   width: 12px;
   height: 12px;
@@ -339,7 +327,6 @@ img {
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
 }
 
-/* ============ Table ============ */
 .table-wrap {
   overflow-x: auto;
 }
@@ -367,7 +354,6 @@ img {
   border-bottom: none;
 }
 
-/* ============ Loading ============ */
 .skeleton {
   background: linear-gradient(90deg, #f0f0f3 25%, #f8f8fa 50%, #f0f0f3 75%);
   background-size: 200% 100%;
@@ -390,7 +376,6 @@ img {
   to { transform: rotate(360deg); }
 }
 
-/* Fade-in when a page appears */
 .fade-in {
   animation: fade-in 0.5s ease both;
 }

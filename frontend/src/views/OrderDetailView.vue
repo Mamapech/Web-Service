@@ -17,8 +17,8 @@ const error = ref("")
 const cancelling = ref(false)
 const isNew = route.query.new === "1"
 
-const STEPS = ["pending", "paid", "shipped", "delivered"]
-const stepIndex = computed(() => STEPS.indexOf(order.value?.status))
+const steps = ["pending", "paid", "shipped", "delivered"]
+const stepIndex = computed(() => steps.indexOf(order.value?.status))
 const isOwner = computed(() => order.value?.customer.id === auth.member?.id)
 
 onMounted(async () => {
@@ -74,7 +74,7 @@ async function cancel() {
       </div>
 
       <div v-if="order.status !== 'cancelled'" class="card progress">
-        <div v-for="(s, i) in STEPS" :key="s" class="step" :class="{ done: i <= stepIndex }">
+        <div v-for="(s, i) in steps" :key="s" class="step" :class="{ done: i <= stepIndex }">
           <span class="dot">{{ i < stepIndex ? "✓" : i + 1 }}</span>
           <span class="label">{{ s }}</span>
         </div>

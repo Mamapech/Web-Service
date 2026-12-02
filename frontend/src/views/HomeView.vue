@@ -8,8 +8,7 @@ const categories = ref([])
 const loading = ref(true)
 const error = ref("")
 
-// Picture shown for each category in the "Shop by category" row
-const CATEGORY_IMAGES = {
+const categoryImg = {
   laptops: "/images/products/lap-001-silver.svg",
   audio: "/images/products/aud-001-white.svg",
   accessories: "/images/products/acc-001-white.svg",
@@ -32,7 +31,6 @@ onMounted(async () => {
   }
 })
 
-// First two featured products get full-width banners, the rest go in a 2-column grid
 const hero = computed(() => featured.value[0])
 const heroDark = computed(() => featured.value[1])
 const tiles = computed(() => featured.value.slice(2))
@@ -44,7 +42,6 @@ const fromPrice = (p) => `From ${money(p.price)}`
     <div class="alert alert-error">Could not load the store: {{ error }}. Is the API running?</div>
   </div>
 
-  <!-- Category navigation -->
   <section class="container container-wide store-nav">
     <h1 class="store-title">Store. <span class="muted">The best way to buy the tech you love.</span></h1>
     <div class="cats">
@@ -54,7 +51,7 @@ const fromPrice = (p) => `From ${money(p.price)}`
         :to="{ name: 'products', query: { category: c.slug } }"
         class="cat"
       >
-        <img :src="imageUrl(CATEGORY_IMAGES[c.slug])" :alt="''" />
+        <img :src="imageUrl(categoryImg[c.slug])" :alt="''" />
         <span>{{ c.name }}</span>
       </RouterLink>
     </div>
@@ -65,7 +62,6 @@ const fromPrice = (p) => `From ${money(p.price)}`
   </template>
 
   <template v-else-if="hero">
-    <!-- Hero banner -->
     <section class="banner fade-in">
       <span class="eyebrow">New</span>
       <h2 class="banner-title">{{ hero.name }}</h2>
@@ -78,7 +74,6 @@ const fromPrice = (p) => `From ${money(p.price)}`
       <RouterLink :to="`/products/${hero.id}`" class="banner-img"><img :src="imageUrl(hero.imageUrl)" :alt="hero.name" /></RouterLink>
     </section>
 
-    <!-- Dark banner -->
     <section v-if="heroDark" class="banner dark fade-in">
       <h2 class="banner-title">{{ heroDark.name }}</h2>
       <p class="banner-tagline">{{ heroDark.tagline }}</p>
@@ -90,7 +85,6 @@ const fromPrice = (p) => `From ${money(p.price)}`
       <RouterLink :to="`/products/${heroDark.id}`" class="banner-img"><img :src="imageUrl(heroDark.imageUrl)" :alt="heroDark.name" /></RouterLink>
     </section>
 
-    <!-- 2-column tiles -->
     <section class="tiles">
       <article v-for="p in tiles" :key="p.id" class="tile fade-in">
         <h3 class="tile-title">{{ p.name }}</h3>
@@ -104,9 +98,8 @@ const fromPrice = (p) => `From ${money(p.price)}`
     </section>
   </template>
 
-  <!-- Reasons to buy -->
   <section class="container container-wide why">
-    <h2>Why buy from NovaShop. <span class="muted">Simple from start to finish.</span></h2>
+    <h2>Why buy from Project Webservice. <span class="muted">Simple from start to finish.</span></h2>
     <div class="why-grid">
       <div class="why-card">
         <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#0071e3" stroke-width="1.8"><path d="M3 10h20v14H3zM23 15h6l4 5v4h-10z" /><circle cx="9" cy="26" r="3" fill="#fff" /><circle cx="27" cy="26" r="3" fill="#fff" /></svg>
@@ -250,7 +243,7 @@ const fromPrice = (p) => `From ${money(p.price)}`
   display: block;
 }
 .tile-img img {
-  mix-blend-mode: multiply; /* blends the picture's light background into the gray tile */
+  mix-blend-mode: multiply;
   width: 100%;
   max-width: 480px;
   margin: 12px auto 0;

@@ -25,7 +25,7 @@ onMounted(load)
 
 async function changeStatus(order, newStatus) {
   if (newStatus === "cancelled" && !confirm(`Cancel order #${order.id}? Items go back in stock.`)) {
-    return load() // reset the dropdown
+    return load()
   }
   try {
     await api.patch(`/admin/orders/${order.id}/status`, { status: newStatus })

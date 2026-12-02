@@ -22,7 +22,7 @@ async function submit() {
   loading.value = true
   try {
     await auth.register(form.name, form.email, form.password)
-    toast.success("Account created. Welcome to NovaShop!")
+    toast.success("Account created. Welcome to Project Webservice!")
     router.push(route.query.redirect || "/")
   } catch (err) {
     error.value = errorMessage(err)

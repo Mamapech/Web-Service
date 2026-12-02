@@ -1,8 +1,8 @@
 openapi: 3.0.4
 info:
-  title: NovaShop API
+  title: Project Webservice API
   description: |
-    REST API for NovaShop, a full stack e-commerce app.
+    REST API for Project Webservice, a full stack e-commerce app.
 
     **How to try protected endpoints:** call `POST /auth/login`, copy the `token`,
     click **Authorize** at the top of this page and paste it.
@@ -215,7 +215,7 @@ paths:
               type: object
               required: [email, password]
               properties:
-                email: { type: string, example: admin@novashop.test }
+                email: { type: string, example: admin@webservice.test }
                 password: { type: string, example: Admin123! }
       responses:
         '200': { description: Logged in, content: { application/json: { schema: { $ref: '#/components/schemas/AuthResponse' } } } }

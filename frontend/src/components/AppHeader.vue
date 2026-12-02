@@ -26,7 +26,6 @@ const mobileOpen = ref(false)
 const search = ref("")
 const searchInput = ref(null)
 
-// Close every pop-up when the page changes
 watch(
   () => route.fullPath,
   () => {
@@ -67,9 +66,9 @@ const isCategory = (slug) => route.name === "products" && route.query.category =
         </svg>
       </button>
 
-      <RouterLink to="/" class="logo" aria-label="NovaShop home">
+      <RouterLink to="/" class="logo" aria-label="Project Webservice home">
         <img src="/favicon.svg" alt="" width="22" height="22" />
-        <span>NovaShop</span>
+        <span>Project Webservice</span>
       </RouterLink>
 
       <ul class="links desktop-only">
@@ -131,14 +130,13 @@ const isCategory = (slug) => route.name === "products" && route.query.category =
       </div>
     </nav>
 
-    <!-- Search panel -->
     <Transition name="drop">
       <div v-if="searchOpen" class="panel">
         <form class="container search" role="search" @submit.prevent="submitSearch">
           <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
             <circle cx="7" cy="7" r="5.5" /><path d="m11 11 4 4" />
           </svg>
-          <input ref="searchInput" v-model="search" type="search" placeholder="Search NovaShop" aria-label="Search products" />
+          <input ref="searchInput" v-model="search" type="search" placeholder="Search Project Webservice" aria-label="Search products" />
         </form>
         <div class="container quick">
           <span class="muted small">Quick links</span>
@@ -147,7 +145,6 @@ const isCategory = (slug) => route.name === "products" && route.query.category =
       </div>
     </Transition>
 
-    <!-- Mobile menu -->
     <Transition name="drop">
       <div v-if="mobileOpen" class="panel mobile-only">
         <div class="container mobile-links">

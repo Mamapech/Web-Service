@@ -21,7 +21,6 @@ async function load() {
   error.value = ""
   try {
     const { data } = await api.get("/products", { params: { ids: compare.ids.join(","), limit: MAX_COMPARE } })
-    // Keep the order the customer added them in
     products.value = compare.ids.map((id) => data.data.find((p) => p.id === id)).filter(Boolean)
   } catch (err) {
     error.value = errorMessage(err)
@@ -31,7 +30,6 @@ async function load() {
 }
 watch(() => [...compare.ids], load, { immediate: true })
 
-// Every spec name used by any of the products, in the order they first appear
 const specKeys = computed(() => {
   const keys = []
   for (const p of products.value) for (const k of Object.keys(p.specs || {})) if (!keys.includes(k)) keys.push(k)

@@ -17,7 +17,6 @@ const brands = ref([])
 const loading = ref(true)
 const error = ref("")
 
-// The filters live in the URL (?category=audio&sort=price_asc), so links can be shared
 const filters = reactive({})
 function readFiltersFromUrl() {
   const q = route.query
@@ -36,7 +35,6 @@ function readFiltersFromUrl() {
 
 function applyFilters(changes = {}) {
   const next = { ...filters, page: 1, ...changes }
-  // Remove empty values so the URL stays clean
   const query = Object.fromEntries(
     Object.entries(next).filter(([k, v]) => v !== "" && v !== false && !(k === "sort" && v === "featured") && !(k === "page" && v === 1))
   )

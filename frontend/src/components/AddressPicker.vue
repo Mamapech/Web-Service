@@ -1,9 +1,4 @@
 <script setup>
-// Map for choosing a delivery location.
-// - "Use my location" asks the browser for GPS coordinates
-// - The pin can be dragged, or moved by clicking on the map
-// - Every time the pin moves, the coordinates are turned into a written address
-//   with OpenStreetMap's free Nominatim service (reverse geocoding)
 import { ref, onMounted, onBeforeUnmount } from "vue"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
@@ -20,9 +15,8 @@ let marker
 let lookupTimer
 let lastRequest = 0
 
-const BANGKOK = [13.7563, 100.5018]
+const defaultCenter = [13.7563, 100.5018]
 
-// A simple pin made with CSS, so we don't need Leaflet's image files
 const pinIcon = L.divIcon({
   className: "",
   html: '<div class="pin"><div class="pin-dot"></div></div>',
@@ -31,13 +25,13 @@ const pinIcon = L.divIcon({
 })
 
 onMounted(() => {
-  map = L.map(mapEl.value, { scrollWheelZoom: false }).setView(BANGKOK, 12)
+  map = L.map(mapEl.value, { scrollWheelZoom: false }).setView(defaultCenter, 12)
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map)
 
-  marker = L.marker(BANGKOK, { draggable: true, icon: pinIcon }).addTo(map)
+  marker = L.marker(defaultCenter, { draggable: true, icon: pinIcon }).addTo(map)
   marker.on("dragend", () => lookupAddress(marker.getLatLng()))
   map.on("click", (e) => {
     marker.setLatLng(e.latlng)
@@ -76,7 +70,6 @@ function useMyLocation() {
   )
 }
 
-// Turn Nominatim's address parts into one readable line
 function formatAddress(data) {
   const a = data.address || {}
   const parts = [
@@ -89,13 +82,11 @@ function formatAddress(data) {
   ].filter(Boolean)
   const unique = [...new Set(parts)]
   if (unique.length >= 2) return unique.join(", ")
-  // Fallback: the full name without the country at the end
   return (data.display_name || "").split(", ").slice(0, -1).join(", ")
 }
 
 function lookupAddress(latlng) {
   clearTimeout(lookupTimer)
-  // Nominatim allows at most 1 request per second, so wait a moment after the last move
   const wait = Math.max(400, 1100 - (Date.now() - lastRequest))
   lookupTimer = setTimeout(async () => {
     lastRequest = Date.now()
@@ -161,7 +152,6 @@ function lookupAddress(latlng) {
 </style>
 
 <style>
-/* Global because Leaflet creates the pin outside this component's scope */
 .pin {
   width: 32px;
   height: 32px;

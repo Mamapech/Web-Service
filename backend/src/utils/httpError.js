@@ -1,11 +1,9 @@
-// An Error that carries an HTTP status code. Throw it from any controller
-// and the error handler turns it into a clean JSON response.
 export class HttpError extends Error {
-  constructor(status, message, details) {
-    super(message)
-    this.status = status
-    this.details = details
-  }
+    constructor(status, message, details) {
+        super(message)
+        this.status = status
+        this.details = details
+    }
 }
 
 export const badRequest = (msg, details) => new HttpError(400, msg, details)

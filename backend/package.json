@@ -1,7 +1,7 @@
 {
-  "name": "novashop-api",
+  "name": "project-webservice-api",
   "version": "1.0.0",
-  "description": "REST API for NovaShop, a full stack e-commerce app (Express + PostgreSQL)",
+  "description": "REST API for Project Webservice, a full stack e-commerce app (Express + PostgreSQL)",
   "type": "module",
   "main": "src/index.js",
   "scripts": {

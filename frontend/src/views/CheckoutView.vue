@@ -21,7 +21,6 @@ const form = reactive({
 })
 const submitting = ref(false)
 
-// Filled in automatically when the customer picks a spot on the map
 function onPickedAddress({ address }) {
   form.shippingAddress = address
 }
@@ -39,7 +38,6 @@ async function placeOrder() {
       ...form,
       items: cart.items.map((i) => ({ variantId: i.variantId, quantity: i.quantity })),
     })
-    // Go to the order page first, then empty the cart (so this page never flashes "empty")
     await router.push({ name: "order", params: { id: data.id }, query: { new: "1" } })
     cart.clear()
     toast.success("Order placed. Thank you!")

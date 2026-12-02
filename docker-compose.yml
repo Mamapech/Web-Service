@@ -1,5 +1,3 @@
-# Optional: run PostgreSQL in Docker instead of installing it.
-# Start it with:  docker compose up -d
 services:
   db:
     image: postgres:16
@@ -7,7 +5,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: novashop
+      POSTGRES_DB: webservice
     ports:
       - "5432:5432"
     volumes:

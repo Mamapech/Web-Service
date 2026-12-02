@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from "vue-router"
 import { useAuthStore } from "@/stores/auth"
 import HomeView from "@/views/HomeView.vue"
 
-// Pages other than Home are lazy-loaded, so the first page load is small
 const routes = [
   { path: "/", name: "home", component: HomeView },
   { path: "/products", name: "products", component: () => import("@/views/ProductsView.vue") },
@@ -12,13 +11,11 @@ const routes = [
   { path: "/login", name: "login", component: () => import("@/views/LoginView.vue"), meta: { guestOnly: true } },
   { path: "/register", name: "register", component: () => import("@/views/RegisterView.vue"), meta: { guestOnly: true } },
 
-  // Logged-in customers
   { path: "/checkout", name: "checkout", component: () => import("@/views/CheckoutView.vue"), meta: { auth: true } },
   { path: "/orders", name: "orders", component: () => import("@/views/OrdersView.vue"), meta: { auth: true } },
   { path: "/orders/:id", name: "order", component: () => import("@/views/OrderDetailView.vue"), meta: { auth: true } },
   { path: "/account", name: "account", component: () => import("@/views/AccountView.vue"), meta: { auth: true } },
 
-  // Admin back office
   {
     path: "/admin",
     component: () => import("@/views/admin/AdminLayout.vue"),
@@ -39,7 +36,6 @@ const router = createRouter({
   scrollBehavior: (_to, _from, saved) => saved || { top: 0 },
 })
 
-// Route guards: send guests to login, and non-admins away from /admin
 router.beforeEach((to) => {
   const auth = useAuthStore()
   if (to.meta.auth && !auth.isLoggedIn) return { name: "login", query: { redirect: to.fullPath } }

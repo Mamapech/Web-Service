@@ -36,7 +36,7 @@ async function submit() {
       <div class="card-body stack">
         <div>
           <h1>Log in</h1>
-          <p class="muted">Welcome back to NovaShop.</p>
+          <p class="muted">Welcome back to Project Webservice.</p>
         </div>
         <div class="field">
           <label for="email">Email</label>

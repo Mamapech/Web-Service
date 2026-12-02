@@ -7,7 +7,7 @@ const year = new Date().getFullYear()
     <div class="container container-wide">
       <p class="note">
         Free delivery on every order across Thailand. Prices include VAT. Product images are illustrations.
-        NovaShop is a portfolio project, so no real payments are taken.
+        Project Webservice is a portfolio project, so no real payments are taken.
       </p>
       <div class="cols">
         <div>
@@ -31,7 +31,7 @@ const year = new Date().getFullYear()
         </div>
       </div>
       <div class="bottom">
-        <span>Copyright © {{ year }} NovaShop. All rights reserved.</span>
+        <span>Copyright © {{ year }} Project Webservice. All rights reserved.</span>
         <span>Thailand</span>
       </div>
     </div>

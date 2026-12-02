@@ -2,7 +2,6 @@
 import { computed } from "vue"
 import { imageUrl } from "@/api/client"
 
-// Shows the product picture, or a neutral placeholder when there is none yet
 const props = defineProps({
   src: { type: String, default: null },
   alt: { type: String, default: "" },

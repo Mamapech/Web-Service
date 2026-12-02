@@ -12,12 +12,11 @@ const categories = ref([])
 const search = ref("")
 const loading = ref(true)
 
-// The add/edit form shown in a side panel
-const editing = ref(null) // null = closed, {} = new product, {id: ...} = existing
+const editing = ref(null)
 const form = reactive({})
-const specs = ref([]) // [{ key, value }]
-const variants = ref([]) // [{ id?, colorName, colorHex, sizeLabel, price, stock }]
-const images = reactive({}) // color name -> File chosen for upload
+const specs = ref([])
+const variants = ref([])
+const images = reactive({})
 const saving = ref(false)
 const formError = ref("")
 
@@ -43,7 +42,6 @@ onMounted(async () => {
 async function openForm(product = null) {
   formError.value = ""
   Object.keys(images).forEach((k) => delete images[k])
-  // The list doesn't include variants, so fetch the full product
   const full = product ? (await api.get(`/products/${product.id}`)).data : {}
   editing.value = full
   Object.assign(form, {
@@ -65,7 +63,6 @@ function addVariant() {
   variants.value.push({ colorName: last.colorName || "", colorHex: last.colorHex || "#1d1d1f", sizeLabel: "", price: last.price || "", stock: 0 })
 }
 
-// One picture per color
 const colorNames = computed(() => [...new Set(variants.value.map((v) => v.colorName).filter(Boolean))])
 
 async function save() {
@@ -155,7 +152,6 @@ async function remove(product) {
       </table>
     </div>
 
-    <!-- Side panel form -->
     <Transition name="slide">
       <div v-if="editing" class="overlay" @click.self="editing = null">
         <form class="panel" @submit.prevent="save">

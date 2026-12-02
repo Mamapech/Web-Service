@@ -15,7 +15,6 @@ onMounted(async () => {
   }
 })
 
-// Width of each bar in the "sales by category" chart
 const maxCategory = computed(() => Math.max(1, ...(stats.value?.salesByCategory.map((c) => c.revenue) || [])))
 </script>
 

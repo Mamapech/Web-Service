@@ -23,7 +23,6 @@ const color = ref(null)
 const size = ref(null)
 const quantity = ref(1)
 
-// ---------- Options ----------
 const colors = computed(() => product.value?.colors || [])
 const sizes = computed(() => {
   if (!product.value?.sizeOptionName) return []
@@ -37,14 +36,12 @@ function findVariant(c, s) {
 }
 const variant = computed(() => findVariant(color.value, size.value))
 
-// Price and stock shown on each size button, for the chosen color
 const sizeInfo = (s) => findVariant(color.value, s)
 const colorInStock = (c) => product.value.variants.some((v) => v.colorName === c && v.stock > 0)
 
 const image = computed(() => variant.value?.imageUrl || colors.value.find((c) => c.name === color.value)?.imageUrl || product.value?.imageUrl)
 const label = computed(() => [color.value, size.value].filter(Boolean).join(", "))
 
-// When the color changes, keep the size if it exists in that color, otherwise pick the first one in stock
 watch(color, (c) => {
   if (!sizes.value.length) return
   const current = findVariant(c, size.value)
@@ -54,7 +51,6 @@ watch(color, (c) => {
   quantity.value = 1
 })
 
-// ---------- Loading ----------
 async function load() {
   product.value = null
   error.value = ""
@@ -62,7 +58,6 @@ async function load() {
   try {
     const { data } = await api.get(`/products/${route.params.id}`)
     product.value = data
-    // Start with the first color that is in stock
     color.value = (data.colors.find((c) => colorInStock(c.name)) || data.colors[0])?.name || null
     size.value = sizes.value.find((s) => findVariant(color.value, s)?.stock > 0) || sizes.value[0] || null
 
@@ -80,7 +75,6 @@ async function load() {
 }
 watch(() => route.params.id, load, { immediate: true })
 
-// ---------- Actions ----------
 function addToCart(goToCart = false) {
   cart.add(product.value, variant.value, quantity.value)
   toast.success(`Added ${product.value.name} (${label.value}) to your cart`)
@@ -125,7 +119,6 @@ const SIZE_QUESTIONS = {
       </header>
 
       <div class="buy">
-        <!-- Gallery -->
         <div class="gallery">
           <div class="main-image">
             <Transition name="swap" mode="out-in">
@@ -146,7 +139,6 @@ const SIZE_QUESTIONS = {
           </div>
         </div>
 
-        <!-- Options -->
         <div class="options">
           <p class="lede">{{ product.tagline }}</p>
 
@@ -187,7 +179,6 @@ const SIZE_QUESTIONS = {
             </div>
           </section>
 
-          <!-- Summary -->
           <section class="summary card-flat">
             <template v-if="variant">
               <div class="row-between">
@@ -226,7 +217,6 @@ const SIZE_QUESTIONS = {
       </div>
     </div>
 
-    <!-- Overview + tech specs -->
     <section id="specs" class="specs-section">
       <div class="container">
         <h2>Overview</h2>
